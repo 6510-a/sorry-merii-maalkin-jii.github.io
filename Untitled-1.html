@@ -1,0 +1,259 @@
+
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+   <meta charset="UTF-8" />
+   <title>Sorry, aasthaa jiiiiii</title>
+   <style>
+    :root {
+      color-scheme: only light;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: #430025;
+      background: #ffe6f2;
+    }
+    * {
+      box-sizing: border-box;
+    }
+     body {
+       margin: 0;
+       min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #ffe6f2 0%, #ffb3d9 45%, #ff80b8 100%);
+      overflow: hidden;
+    }
+    .scene {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .heart {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      background: radial-gradient(circle at 35% 35%, #ffb3d9 0%, #de1d7b 45%, #ff84d3 100%);
+      transform: rotate(45deg) scale(0);
+      opacity: 0;
+      border-radius: 50% 50% 0 0;
+      filter: drop-shadow(0 16px 24px rgba(148, 11, 71, 0.35));
+      animation: floatUp 12s ease-in infinite;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .heart::before {
+      top: -24px;
+      left: 0;
+    }
+    .heart::after {
+      left: 24px;
+      top: 0;
+    }
+    .heart:nth-child(1) { left: 6%; animation-delay: 0s; animation-duration: 14s; }
+    .heart:nth-child(2) { left: 22%; animation-delay: 2s; animation-duration: 11.5s; }
+    .heart:nth-child(3) { left: 39%; animation-delay: 1.2s; animation-duration: 13s; }
+    .heart:nth-child(4) { left: 58%; animation-delay: 3s; animation-duration: 12.2s; }
+    .heart:nth-child(5) { left: 74%; animation-delay: 1.6s; animation-duration: 13.6s; }
+    .heart:nth-child(6) { left: 90%; animation-delay: 4s; animation-duration: 15s; }
+    @keyframes floatUp {
+      0% { transform: rotate(45deg) scale(0); opacity: 0; bottom: -10%; }
+      10% { opacity: 0.76; transform: rotate(45deg) scale(0.9); }
+      50% { transform: rotate(45deg) scale(1.05); }
+      100% { transform: rotate(45deg) scale(0.6); opacity: 0; bottom: 110%; }
+     }
+     .card {
+      position: relative;
+      width: min(780px, 92vw);
+      padding: 2.2rem;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 24px 80px rgba(147, 20, 86, 0.2);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      overflow: hidden;
+      animation: driftIn 0.9s ease-out both;
+    }
+    @keyframes driftIn {
+      from { transform: translateY(24px) scale(0.96); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+     }
+     h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+       text-align: center;
+      letter-spacing: 0.08em;
+      color: #82003d;
+     }
+    #message {
+      min-height: 150px;
+      padding: 1rem 1.1rem;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255, 246, 250, 0.95), rgba(255, 226, 236, 0.95));
+      border: 1px dashed rgba(227, 72, 143, 0.42);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+    }
+    .message-text {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.9;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: textReveal 0.8s ease forwards;
+    }
+    @keyframes textReveal {
+      to { opacity: 1; transform: translateY(0); }
+     }
+     .controls {
+       display: flex;
+       justify-content: center;
+       gap: 1rem;
+       flex-wrap: wrap;
+      margin-top: 1.8rem;
+     }
+     button {
+      min-width: 140px;
+      padding: 1rem 1.6rem;
+       border: none;
+       border-radius: 999px;
+       cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+       color: white;
+      background: linear-gradient(135deg, #d22d7a, #ff7ac1);
+      box-shadow: 0 18px 30px rgba(220, 35, 116, 0.24);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+     }
+     button:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 20px 36px rgba(220, 35, 116, 0.32);
+      filter: saturate(1.08);
+    }
+    button:active {
+      transform: translateY(0) scale(0.98);
+    }
+    button:focus-visible {
+      outline: 3px solid rgba(255, 176, 233, 0.8);
+      outline-offset: 4px;
+     }
+     .footer {
+      margin-top: 1.6rem;
+       text-align: center;
+      color: #7c0f47;
+       font-weight: 700;
+      letter-spacing: 0.08em;
+      min-height: 1.5rem;
+      transition: color 0.3s ease;
+    }
+    .footer span {
+      display: inline-block;
+      animation: pulseHeart 1.6s ease-in-out infinite;
+    }
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+     }
+   </style>
+ </head>
+ <body>
+  <div class="scene">
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+  </div>
+   <div class="card">
+     <h1>Sorry, Myy Lovely Wifeyy🫶🏻💋</h1>
+     <div id="message">
+      <p class="message-text">Sunnooo naa merii JAAN-E-MANN💗, yeh aapko manaane k liyee h specially merii deviii jiii💗🥹.</p>
+     </div>
+     <div class="controls">
+       <button id="nextBtn">Next</button>
+       <button id="resetBtn">Start Over</button>
+     </div>
+     <div class="footer" id="footerText"></div>
+   </div>
+ 
+   <script>
+     const messages = [
+       "Ik I hurted you, and I'm reallyy really sorry for that Myyy Babbyyy🥰🫂🙈. Sahi me yrrrr mere phn nhi thaa, plsss yrrrrr sorrryyyyyyyy." ,
+       "Every moment without ur smile feels me empty and sad from inner heart, and I really missing you so sooo soooooooo muuccccchchchchhch meriii laado ranii❤️💕.",
+       "Plsss myy independant ladyyy🥹🥹 forgive me for the mistakes and I really don't want to hurt you.",
+       "You mean the world to me, Aap sirf meri life ka part nhi ho… you are myy whole world myy babbyyy❤️. Jb bhi aap mere sthh hoti ho na, sab kchh perfect ho jataa ह्💗🫂🎀. Aapki smile, baatein, even aapka gussa bhi mujhe special feel krata ह💓🥰🎀♥️. Honestly, meri har khushi kahin na kahin aapse judi hui h meriii khushiyaa rannii jiii🌷💝🫵🏻🙈😘. Din kitna bhi tough ho, aapka ek message sab theek kar deta h😊🪬🤗. I don’t need anything fancy in life💕💖🥹🫶, bas aap Always🥹💖🫂🎀🫶🏻 mere sthh rhoo🥹. You are my peace😍, my happiness🩷️, and my home🫶🏻. Aur shayad isly dil har baar sirf aapke pss aana chahta h❤️💖😘💋🤭🥹🫶🏻🫂🥰🎀🧿❤️💕😁✨🙈💗🤗🌸💓🩷️😅♥️🌹👻😚😍💞🪬🥺💫😉🫀🤍💝🫵🏻🌷🍫😊🍬🥳👑💅Aap sirf meri life ka part nhi ho… you are myy whole world myy babbyyy❤️. Jb bhi aap mere sthh hoti ho na, sab kchh perfect ho jataa ह्💗🫂🎀. Aapki smile, baatein, even aapka gussa bhi mujhe special feel krata ह💓🥰🎀♥️. Honestly, meri har khushi kahin na kahin aapse judi hui h meriii khushiyaa rannii jiii🌷💝🫵🏻🙈😘. Din kitna bhi tough ho, aapka ek message sab theek kar deta h😊🪬🤗. I don’t need anything fancy in life💕💖🥹🫶, bas aap Always🥹💖🫂🎀🫶🏻 mere sthh rhoo🥹. You are my peace😍, my happiness🩷️, and my home🫶🏻. Aur shayad isly dil har baar sirf aapke pss aana chahta h❤️💖😘💋🤭🥹🫶🏻🫂🥰🎀🧿❤️💕😁✨🙈💗🤗🌸💓🩷️😅♥️🌹👻😚😍💞🪬🥺💫😉🫀🤍💝🫵🏻🌷🍫😊🍬🥳👑💅.",
+       " Baaki abhii idrr tk aa hi gyy hoo tohh plsss maafi kabul krii jaaye maalkin jiiiiii 🥹🥹🥹🥹 apne bhondu bachee see🥹 and  I love you deeply meri jaanuu💋 meriii laado ranii 💕… Myy drlngggg 🫶🏻😘 Myy Babyyyy jiii🤭😘 meriii maalkin jiii 💋😘 myy princess😚✨ myy butki😚💫 myy ladyy donn👻 merii deviii jiii💗 meraa pyraaa bchaa 🤗💗 meraa pyraaa nonaa babuuuu shonaa 💋😘 merii chand jinni sohnii kudiyeee 💋😘🫶🏻 Merii darloooi 😘💋, more than words can ever explain.. Always you with myy babbyyy🥰🫂🙈, for you and only yourss🫵🏻🩷️🎀... , and I promise to listen, understand, and be better.",
+       "Ab last page p aa hii gyee hoo toh loo puchiyaan 😘💋😘🫂💋😘🫂😘💋😘🫂💋😘🫂😘💋😘🫂💋😘🫂😘💋😘🫂💋😘🫂😘💋😘🫂💋😘🫂😘💋😘🫂💋😘🫂"
+     ];
+ 
+     const footer = "Lots of hugs, love, and kisses ❤️💕😘";
+     let index = 0;
+    let typing = false;
+ 
+     const messageDiv = document.getElementById("message");
+     const nextBtn = document.getElementById("nextBtn");
+     const resetBtn = document.getElementById("resetBtn");
+     const footerText = document.getElementById("footerText");
+
+    function typeMessage(text) {
+      typing = true;
+      const paragraph = document.createElement("p");
+      paragraph.className = "message-text";
+      paragraph.textContent = "";
+      messageDiv.innerHTML = "";
+      messageDiv.appendChild(paragraph);
+
+      let pos = 0;
+      const speed = 35;
+
+      function type() {
+        if (pos < text.length) {
+          paragraph.textContent += text[pos++];
+          requestAnimationFrame(type);
+        } else {
+          typing = false;
+        }
+      }
+
+      requestAnimationFrame(type);
+    }
+ 
+     function showMessage(i) {
+      typeMessage(messages[i]);
+       if (i === messages.length - 1) {
+         nextBtn.textContent = "Finish";
+       } else {
+         nextBtn.textContent = "Next";
+       }
+       footerText.textContent = "";
+     }
+ 
+     nextBtn.addEventListener("click", () => {
+      if (typing) return;
+       if (index < messages.length - 1) {
+         index += 1;
+         showMessage(index);
+       } else {
+        typeMessage("Thank you for listening, and I hope we can move forward together.");
+        footerText.innerHTML = `<span>${footer}</span>`;
+         nextBtn.disabled = true;
+       }
+     });
+ 
+     resetBtn.addEventListener("click", () => {
+      if (typing) return;
+       index = 0;
+       nextBtn.disabled = false;
+       showMessage(index);
+     });
+ 
+     showMessage(index);
+   </script>
+ </body>
+ </html>
+ 
